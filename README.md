@@ -42,6 +42,7 @@ Teve uma ideia enquanto a IA está ocupada? Não precisa pausar:
 - O agente vê qual é a tarefa atual e manda o seu pedido com a ordem de **terminar primeiro o que ela está fazendo**.
 - Nesse modo, ele **nunca para** a outra sessão.
 - Dá para mandar **vários pedidos de uma vez**. Eles vão numerados, na sua ordem.
+- Dá para pedir de **outra conversa** ou na **própria conversa** da IA que está trabalhando.
 - Se a outra IA estiver **parada**, ela já começa o pedido.
 - Se ela estiver **esperando você**, ele avisa que talvez seja preciso responder lá primeiro.
 - Se ela parecer **travada**, ele avisa e oferece destravar.
@@ -114,7 +115,15 @@ O modo de destravar foi usado em um caso real: uma IA que criava um jogo ficou p
 
 A primeira causa que ele sugeriu estava errada, e a outra IA corrigiu. Por isso, trate o diagnóstico como uma boa pista, não como certeza.
 
-O modo **depois** é novo e ainda não foi testado com um pedido real.
+O modo **depois** também foi usado de verdade, no mesmo jogo. Enquanto a IA montava a loja, este pedido foi enviado **na própria conversa dela**:
+
+```
+/destravar depois: jogo, coloque uma música suave de fundo e uma música de vitória no final
+```
+
+Nada foi pausado. O pedido ficou na fila do aplicativo, a IA terminou a loja e, logo em seguida, começou as músicas: escolheu as duas, colocou no jogo e testou.
+
+Falta testar o modo **depois** a partir de **outra conversa**, quando é o agente que manda a mensagem para a IA ocupada.
 
 ## ⚠️ Limites
 
