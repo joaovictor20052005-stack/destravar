@@ -1,4 +1,4 @@
-# 🛟 Destravar: um agente de IA que supervisiona outras IAs
+# 🔓 Destravar: um agente de IA que supervisiona outras IAs
 
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill-D97757)
 ![Idioma](https://img.shields.io/badge/idioma-Portugu%C3%AAs%20(BR)-009C3B)
