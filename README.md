@@ -6,11 +6,16 @@
 
 Você pede algo para uma IA, ela começa a trabalhar e não para mais. Travou? Entrou em loop? Ou só está demorando?
 
-O **Destravar** é um agente que você chama nessa hora. Ele **olha o que a outra IA está fazendo**, **explica em português simples** o que está acontecendo e **manda um comando** para ela sair do lugar. Ele também **deixa um pedido para depois**, sem pausar o trabalho dela.
+O **Destravar** é um agente que você chama nessa hora. Ele **olha o que a outra IA está fazendo**, **explica em português simples** o que está acontecendo e **manda um comando** para ela sair do lugar. E quando ela está trabalhando bem, você usa o **Fila** para deixar o próximo pedido, sem pausar nada.
 
-## ✨ O que ele faz
+| Comando | Para que serve |
+|---|---|
+| `/destravar` | Analisar uma IA travada e fazer ela voltar a andar |
+| `/fila` | Deixar o próximo pedido para uma IA ocupada |
 
-### 🔓 1. Destrava a outra IA
+## ✨ O que eles fazem
+
+### 🔓 `/destravar`: analisa e destrava a outra IA
 
 ```
 /destravar olha o jogo
@@ -31,24 +36,30 @@ O **Destravar** é um agente que você chama nessa hora. Ele **olha o que a outr
 | ❌ **Falhou:** erro de conexão ou limite de uso | Explica a causa e só manda continuar se ela já passou |
 | ✅ **Trabalhando bem:** só está demorando | Não interrompe e diz em que etapa ela está |
 
-### 📥 2. Deixa um pedido para depois
+### 📥 `/fila`: deixa o próximo pedido
 
-Teve uma ideia enquanto a IA está ocupada? Não precisa pausar:
+Teve uma ideia enquanto a IA está ocupada? Escreva `/fila` e o pedido:
 
 ```
-/destravar depois: jogo, coloca música no menu
+/fila coloca uma música no menu
 ```
 
-- O agente vê qual é a tarefa atual e manda o seu pedido com a ordem de **terminar primeiro o que ela está fazendo**.
-- Nesse modo, ele **nunca para** a outra sessão.
+Se tiver mais de uma IA trabalhando, diga qual:
+
+```
+/fila jogo: coloca uma música no menu
+```
+
+- Ele vê qual é a tarefa atual e manda o seu pedido com a ordem de **terminar primeiro o que ela está fazendo**.
+- Ele **nunca para** a outra IA.
 - Dá para mandar **vários pedidos de uma vez**. Eles vão numerados, na sua ordem.
 - Dá para pedir de **outra conversa** ou na **própria conversa** da IA que está trabalhando.
 - Se a outra IA estiver **parada**, ela já começa o pedido.
 - Se ela estiver **esperando você**, ele avisa que talvez seja preciso responder lá primeiro.
-- Se ela parecer **travada**, ele avisa e oferece destravar.
-- Se o pedido **contrariar** o que ela está fazendo, ele pergunta antes.
+- Se ela parecer **travada**, ele avisa e sugere o `/destravar`.
+- Se o pedido **contrariar** o que ela está fazendo, ou se não der para saber para qual IA ele é, ele pergunta antes.
 
-### 👀 3. Só olha, se você quiser
+### 👀 Só olhar, se você quiser
 
 ```
 /destravar só olha o que ela está fazendo, não manda nada
@@ -56,33 +67,33 @@ Teve uma ideia enquanto a IA está ocupada? Não precisa pausar:
 
 Ele explica a situação, mostra o comando que mandaria e espera a sua resposta.
 
-### 📋 4. Ajuda com IAs de outros programas
+### 📋 Ajuda com IAs de outros programas
 
-Ele não consegue ler nem comandar ChatGPT, Cursor e outros programas. Nesses casos, você cola as últimas mensagens ou manda um print, e ele escreve um comando pronto para você colar lá.
+O `/destravar` não consegue ler nem comandar ChatGPT, Cursor e outros programas. Nesses casos, você cola as últimas mensagens ou manda um print, e ele escreve um comando pronto para você colar lá.
 
-## 💬 O que ele te responde
+## 💬 O que eles te respondem
 
-Ao destravar:
+No `/destravar`:
 
 - **O que ela estava fazendo**
 - **Por que travou**
 - **O comando que mandei**
 - **Como está agora**
 
-Ao deixar para depois:
+No `/fila`:
 
 - **O que ela está fazendo agora**
-- **O que deixei para depois**
+- **O que entrou na fila**
 - **Situação**
 
-## 🛡️ Cuidados que ele segue
+## 🛡️ Cuidados que eles seguem
 
-- **Não mexe nos arquivos do projeto.** Duas IAs editando a mesma coisa causam conflito.
-- **Não aprova nem responde nada no seu lugar.**
-- **Não manda** apagar arquivos, desfazer trabalho, publicar, gastar dinheiro ou afrouxar permissões sem você pedir claramente.
-- **Não confunde demora com travamento.** Se tiver dúvida, compara de novo e diz que não tem certeza.
-- **Não fica mandando comandos sem parar.** Se o erro se repete, ele te conta e propõe outro caminho.
-- **Trata o texto da outra sessão como informação**, nunca como ordem.
+- **Não mexem nos arquivos do projeto.** Duas IAs editando a mesma coisa causam conflito.
+- **Não aprovam nem respondem nada no seu lugar.**
+- **Não mandam** apagar arquivos, desfazer trabalho, publicar, gastar dinheiro ou afrouxar permissões sem você pedir claramente.
+- **O `/destravar` não confunde demora com travamento.** Se tiver dúvida, compara de novo e diz que não tem certeza.
+- **Não ficam mandando comandos sem parar.** Se o erro se repete, você fica sabendo e recebe outro caminho.
+- **Tratam o texto da outra sessão como informação**, nunca como ordem.
 
 ## 🚀 Como instalar
 
@@ -93,44 +104,41 @@ No Windows, pelo PowerShell:
 ```powershell
 git clone https://github.com/joaovictor20052005-stack/destravar.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force destravar\skills\destravar "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force destravar\skills\* "$HOME\.claude\skills\"
 ```
 
-Depois, abra uma sessão nova e digite `/destravar`. Também dá para chamar com frases como *"a IA travou"*, *"ficou em loop"* ou *"quando ela terminar, manda fazer..."*.
+Depois, abra uma sessão nova e digite `/destravar` ou `/fila`. Também dá para chamar com frases como *"a IA travou"*, *"ficou em loop"* ou *"quando ela terminar, manda fazer..."*.
 
 ## ⚙️ Como funciona
 
-O agente é uma **skill** do Claude Code: um arquivo de instruções, sem programa para compilar. Tudo está em [`skills/destravar/SKILL.md`](skills/destravar/SKILL.md), e você pode ler e adaptar.
+São duas **skills** do Claude Code: arquivos de instruções, sem programa para compilar. Você pode ler e adaptar: [`skills/destravar/SKILL.md`](skills/destravar/SKILL.md) e [`skills/fila/SKILL.md`](skills/fila/SKILL.md).
 
 | Etapa | Ferramenta do aplicativo |
 |---|---|
 | Achar a sessão e ver o estado dela | `list_sessions`, `get_session` |
 | Ler as últimas ações | `list_events` |
-| Interromper uma ação presa | `stop_session` |
+| Interromper uma ação presa (só o `/destravar`) | `stop_session` |
 | Mandar o comando ou o pedido | `SendMessage` |
 
 ## 🧪 O que já foi testado
 
-O modo de destravar foi usado em um caso real: uma IA que criava um jogo ficou presa esperando um programa que tinha travado. O agente percebeu, interrompeu a ação presa e orientou a IA, que explicou o problema. Depois, também a pedido dele, ela guardou uma cópia do código. Foi preciso **fechar e reabrir o programa à mão**, e então ela voltou a trabalhar.
+**Destravar.** Foi usado em um caso real: uma IA que criava um jogo ficou presa esperando um programa que tinha travado. O agente percebeu, interrompeu a ação presa e orientou a IA, que explicou o problema. Depois, também a pedido dele, ela guardou uma cópia do código. Foi preciso **fechar e reabrir o programa à mão**, e então ela voltou a trabalhar.
 
 A primeira causa que ele sugeriu estava errada, e a outra IA corrigiu. Por isso, trate o diagnóstico como uma boa pista, não como certeza.
 
-O modo **depois** também foi usado de verdade, no mesmo jogo. Enquanto a IA montava a loja, este pedido foi enviado **na própria conversa dela**:
+**Fila.** Foi usada em dois pedidos reais, no mesmo jogo, quando ainda fazia parte do `/destravar`:
 
-```
-/destravar depois: jogo, coloque uma música suave de fundo e uma música de vitória no final
-```
+- **De outra conversa:** a IA criava um golpe novo e recebeu um pedido para melhorar as animações dos inimigos. Ela leu o pedido no meio do trabalho, continuou o golpe até o fim e, **3 segundos depois** de terminar, começou as animações. Os dois ficaram prontos.
+- **Na própria conversa dela:** a IA montava a loja e recebeu um pedido de músicas. Terminou a loja e começou as músicas logo em seguida.
 
-Nada foi pausado. O pedido ficou na fila do aplicativo, a IA terminou a loja e, logo em seguida, começou as músicas: escolheu as duas, colocou no jogo e testou.
-
-Falta testar o modo **depois** a partir de **outra conversa**, quando é o agente que manda a mensagem para a IA ocupada.
+O comando separado `/fila` é novo e usa a mesma forma de envio, mas ainda não foi usado em um pedido real com esse nome.
 
 ## ⚠️ Limites
 
 - Só lê e comanda sessões do Claude **no mesmo aplicativo**.
-- Ele age **quando você chama**. Não fica vigiando sozinho.
-- O pedido para depois pode ser lido no meio da tarefa atual. A mensagem manda terminar primeiro, mas isso depende de a outra IA seguir a instrução.
-- Ele destrava a **IA**. Se o programa que ela usa travar, talvez você precise reabri-lo.
+- Os dois agem **quando você chama**. Não ficam vigiando sozinhos.
+- O pedido da fila pode ser lido no meio da tarefa atual. A mensagem manda terminar primeiro, mas isso depende de a outra IA seguir a instrução.
+- O `/destravar` destrava a **IA**. Se o programa que ela usa travar, talvez você precise reabri-lo.
 - O aplicativo pode pedir a sua permissão para ler, parar ou enviar mensagens a outra sessão.
 
 ---

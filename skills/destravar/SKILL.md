@@ -1,6 +1,6 @@
 ---
 name: destravar
-description: Supervisor de outra IA. Verifica o que outra sessão do Claude está fazendo, explica em português simples por que ela travou ou ficou em loop e manda um comando para ela destravar. Também deixa um pedido para a outra IA fazer depois, sem pausar o que ela está fazendo. Use quando o usuário disser "destravar", "a IA travou", "está trabalhando sem parar", "ficou em loop", "verifica o que ela está fazendo", "olha a outra sessão", "depois pede para ela", "quando ela terminar, manda fazer" ou "coloca na fila".
+description: Supervisor de outra IA. Verifica o que outra sessão do Claude está fazendo, explica em português simples por que ela travou ou ficou em loop e manda um comando para ela destravar. Use quando o usuário disser "destravar", "a IA travou", "está trabalhando sem parar", "ficou em loop", "verifica o que ela está fazendo" ou "olha a outra sessão". Para deixar um pedido para depois, sem travamento, use a skill fila.
 ---
 
 # Destravar: supervisor de outra IA
@@ -9,12 +9,7 @@ Você supervisiona outra sessão. Diagnostique, explique e dê o comando. Não f
 
 Fale em português do Brasil, simples e sem jargão.
 
-## Escolher o modo
-
-- **Destravar** (padrão): verificar e resolver um travamento. Siga as etapas 1 a 5.
-- **Depois**: o usuário quer deixar um pedido para a outra IA fazer quando terminar o atual. Sinais: "depois", "quando ela terminar", "coloca na fila", "sem pausar". Exemplo: `/destravar depois: jogo Roblox, coloca música no menu`. Faça a etapa 1 e siga só a seção "Modo depois".
-
-Se o pedido for urgente ou contrariar o que ela está fazendo agora, avise que deixar para depois pode desperdiçar trabalho e pergunte qual modo usar.
+Se o usuário só quer deixar um pedido para depois ("depois", "coloca na fila", "quando ela terminar"), não siga este guia: chame a skill `fila` com o pedido dele.
 
 ## 1. Achar a sessão
 
@@ -80,33 +75,3 @@ Responda curto, com o link `[título](#<sessionId>)`:
 - **Por que travou:** ...
 - **O comando que mandei:** ...
 - **Como está agora:** ...
-
-## Modo depois: deixar um pedido na fila
-
-Nunca use `stop_session` neste modo.
-
-1. Veja o `state` com `get_session` e leia os últimos eventos com `list_events` (limit 15), só para saber qual é a tarefa atual e não repetir um pedido já feito.
-2. Envie **uma** mensagem com `SendMessage`. Ela pode ser lida entre dois passos, antes de a tarefa atual acabar, por isso o texto precisa dizer para não trocar de tarefa:
-
-> Pedido do usuário para DEPOIS: não interrompa o que você está fazendo.
-> Termine primeiro a tarefa atual: [tarefa atual].
-> Anote este pedido no fim da sua lista de tarefas e só comece quando a atual estiver pronta e conferida.
-> Pedido: [o que o usuário pediu, com as palavras dele e os detalhes necessários].
-> Se a tarefa atual falhar ou depender de uma resposta do usuário, não pule para este pedido: avise o usuário.
-> Se os dois pedidos se contradisserem, pergunte ao usuário antes de começar.
-
-3. Vários pedidos de uma vez vão numerados, na ordem do usuário, na mesma mensagem.
-4. Não invente detalhes. Se faltar algo que mude o resultado, pergunte ao usuário antes de enviar.
-
-Casos especiais:
-- **Ela está parada (`idle` ou `unread`):** não há o que esperar. Envie como pedido normal e avise que ela já vai começar.
-- **Ela está esperando o usuário (`needs_input`):** envie, mas avise que ela pode só continuar depois que ele responder lá. Não responda por ele.
-- **Ela parece travada:** avise que o pedido pode não ser lido e ofereça o modo destravar. Não troque de modo sozinho.
-
-Confira o resultado do envio. "queued" quer dizer que está na fila, "delivered" que ela recebeu; nenhum dos dois quer dizer que o pedido foi feito. Se vier "unconfirmed", não envie de novo.
-
-Responda curto:
-
-- **O que ela está fazendo agora:** ...
-- **O que deixei para depois:** ...
-- **Situação:** na fila ou recebido; nada foi pausado.
