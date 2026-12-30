@@ -122,16 +122,21 @@ São duas **skills** do Claude Code: arquivos de instruções, sem programa para
 
 ## 🧪 O que já foi testado
 
+✅ **Os dois comandos foram testados e funcionaram em uso real**, durante a criação de um jogo.
+
 **Destravar.** Foi usado em um caso real: uma IA que criava um jogo ficou presa esperando um programa que tinha travado. O agente percebeu, interrompeu a ação presa e orientou a IA, que explicou o problema. Depois, também a pedido dele, ela guardou uma cópia do código. Foi preciso **fechar e reabrir o programa à mão**, e então ela voltou a trabalhar.
 
 A primeira causa que ele sugeriu estava errada, e a outra IA corrigiu. Por isso, trate o diagnóstico como uma boa pista, não como certeza.
 
-**Fila.** Foi usada em dois pedidos reais, no mesmo jogo, quando ainda fazia parte do `/destravar`:
+**Fila.** Foi usada em três pedidos reais. Nos três, a IA terminou primeiro o que estava fazendo e depois fez o pedido, sem ninguém pausar nada:
 
-- **De outra conversa:** a IA criava um golpe novo e recebeu um pedido para melhorar as animações dos inimigos. Ela leu o pedido no meio do trabalho, continuou o golpe até o fim e, **3 segundos depois** de terminar, começou as animações. Os dois ficaram prontos.
-- **Na própria conversa dela:** a IA montava a loja e recebeu um pedido de músicas. Terminou a loja e começou as músicas logo em seguida.
+| O que a IA estava fazendo | O que entrou na fila | Resultado |
+|---|---|---|
+| Um menu novo | Aumentar a vida de um chefe, com `/fila` | ✅ Começou 2 segundos depois de terminar o menu |
+| Um golpe novo | Melhorar as animações dos inimigos | ✅ Começou 3 segundos depois de terminar o golpe |
+| A loja do jogo | Música de fundo e de vitória | ✅ Começou logo depois de terminar a loja |
 
-O comando separado `/fila` é novo e usa a mesma forma de envio, mas ainda não foi usado em um pedido real com esse nome.
+Os dois primeiros pedidos foram enviados de outra conversa. O das músicas foi feito na própria conversa da IA. Os pedidos do golpe e da loja são de quando a fila ainda fazia parte do `/destravar`.
 
 ## ⚠️ Limites
 
